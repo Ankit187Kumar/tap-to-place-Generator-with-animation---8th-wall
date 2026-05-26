@@ -1,0 +1,128 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width,initial-scale=1">
+
+  <title>Bullet Web AR</title>
+
+  <!-- 8thWall -->
+  <script crossorigin="anonymous"
+          src="./external/scripts/8frame-1.5.0.min.js"></script>
+
+  <script crossorigin="anonymous"
+          src="./external/xrextras/xrextras.js"></script>
+
+  <script crossorigin="anonymous"
+          src="./external/landing-page/landing-page.js"></script>
+
+  <script crossorigin="anonymous"
+          src="./external/xr/xr.js"
+          async="true"
+          data-preload-chunks="slam"></script>
+
+  <!-- RGBE -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.150.0/examples/js/loaders/RGBELoader.js"></script>
+
+  <meta name="8thwall:renderer" content="aframe:1.5.0" />
+  <meta name="8thwall:package" content="@8thwall.xrextras" />
+  <meta name="8thwall:package" content="@8thwall.landing-page" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="index.css">
+
+  <!-- bundle.js BEFORE a-scene -->
+  <script src="./bundle.js"></script>
+</head>
+
+<body>
+
+  <!-- START SCREEN -->
+  <div id="startScreen">
+    <button id="startBtn">
+      START
+    </button>
+  </div>
+
+  <!-- TAP TEXT -->
+  <div id="tapHint">
+    👆 Tap floor to place model
+  </div>
+
+  <!-- PLAY BUTTON -->
+  <div id="play">
+    PLAY
+  </div>
+
+  <!-- SCENE -->
+  <a-scene
+    id="scene"
+    tap-place
+    xrextras-gesture-detector
+    xrextras-almost-there
+    xrextras-loading
+    xrextras-runtime-error
+    renderer="colorManagement:true"
+    xrweb>
+
+    <!-- ASSETS -->
+    <a-assets>
+      <a-asset-item
+        id="animatedModel"
+        src="assets/Genrator.glb">
+      </a-asset-item>
+    </a-assets>
+
+    <!-- ENV -->
+    <a-entity hdr-environment></a-entity>
+
+    <!-- CAMERA -->
+    <a-camera
+      id="camera"
+      position="0 8 8"
+      raycaster="objects: .cantap; far: 100"
+      cursor="fuse:false; rayOrigin:mouse;">
+    </a-camera>
+
+    <!-- LIGHT -->
+    <a-entity
+      light="type: directional;
+             intensity: 1;
+             color: #ffffff;
+             castShadow: true;
+             shadowMapWidth: 2048;
+             shadowMapHeight: 2048;"
+      position="103 460 812">
+    </a-entity>
+
+    <!-- MODEL -->
+    <a-entity
+      id="model"
+      gltf-model="#animatedModel"
+      position="0 0 -10"
+      rotation="0 0 0"
+      scale="15 15 15"
+      visible="false"
+      shadow="cast:true; receive:true">
+    </a-entity>
+
+    <!-- GROUND -->
+    <a-plane
+      id="ground"
+      class="cantap"
+      position="0 0 0"
+      rotation="-90 0 0"
+      width="1"
+      height="1"
+      scale="1000 1000 1000"
+      visible="true"
+      material="shader:shadow; opacity:0; transparent:true"
+      shadow="receive:true">
+    </a-plane>
+
+  </a-scene>
+
+</body>
+</html>
